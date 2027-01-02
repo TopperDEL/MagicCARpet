@@ -5,6 +5,7 @@ import { Neighbourhood, successDuration } from './needs.js';
 import { distance, nearest, radius, roadWidth } from './map.js';
 import { accumulate, streetEvents, StreetTracks } from './street-events.js';
 
+import { Crime } from './crime.js';
 import { CargoDeliveries } from './cargo-deliveries.js';
 import { buildHeight } from './build-site.js';
 import { CARGO_REACH } from './logistics.js';
@@ -65,6 +66,8 @@ export class Services {
   }
 
   clear() {
+    if (this.crime?.scene) this.crime.stop();
+    this.crime = new Crime(this.random);
     this.cancelTrips();
     this.elapsed = this.summerSeconds = this.retry = 0;
     this.streetEvents = [];
@@ -124,6 +127,7 @@ export class Services {
     this.layout = town;
     for (const id of this.buildAfter.keys()) if (!this.sites.has(id)) this.buildAfter.delete(id);
     this.syncFleet(traffic);
+    this.crime.sync(town, traffic, this.spontaneous && this.available[1]);
     const cars = traffic?.cars ?? [];
     for (const [id, trip] of this.returns) {
       const depot = this.fleet.home(id);
@@ -192,7 +196,7 @@ export class Services {
   assign(job, traffic, busy) {
     let best = Infinity, driver;
     for (const car of traffic.cars) {
-      if (busy.has(car.id) || !serves(car.variant, job.variant)) continue;
+      if (car.chasing || busy.has(car.id) || !serves(car.variant, job.variant)) continue;
       const home = this.fleet.home(car.id);
       if (!home || (job.site && home.item !== job.site)) continue;
       const cost = job.near(car) ? 0 : traffic.travelDistance(car.id, job.at ?? job);
@@ -294,6 +298,7 @@ export class Services {
     const seasonTime = this.seasonTime();
     if (this.fleet.due(traffic, seasonAt(seasonTime), this.elapsed)) this.syncFleet(traffic);
     if (this.seasonsEnabled) this.tracks.update(seasonTime, this.roadCrew && this.available[6] ? traffic.cars : []);
+    this.crime.step(dt, this);
     this.stepReturns(traffic);
     const next = this.neighbourhood.step(dt, this.stops, traffic.cars, serves);
     if (next) this.request(next.place, next.variant);

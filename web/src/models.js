@@ -18,6 +18,9 @@ import { woodland } from './woodland.js';
 import { construction } from './construction.js';
 import { site, supplies } from './build-site.js';
 import { builder } from './builders.js';
+import { bank } from './bank.js';
+import { GETAWAY } from './getaway.js';
+import { getawayCar } from './chase-view.js';
 import { specialCar } from './road-crew.js';
 import { specialStop, specialDepot } from './road-stops.js';
 import { park } from './park.js';
@@ -243,6 +246,7 @@ function windmill(g) {
 }
 
 function car(g, variant) {
+  if (variant === GETAWAY) return getawayCar(g, parts);
   if (isBuilder(variant)) return builder(g, variant, parts);
   if (variant === 21 || variant === 22) variant = 20;
   if (services[variant - firstServiceCar]) {
@@ -328,7 +332,7 @@ export const parts = { box, round, group, leaves };
 const makers = {
   parking: parkingBadge, winter: winterBadge, music: musicBadge,
   balloon: balloonBadge, dig: digBadge,
-  meadow: meadowBadge, terrain: terrainBadge, harbor: harborBadge, rail: railBadge, water: waterBadge, alpine, house: cottage, shop, tree, barn, windmill, car, neighbourhood, animal,
+  meadow: meadowBadge, terrain: terrainBadge, harbor: harborBadge, rail: railBadge, water: waterBadge, alpine, house: cottage, shop, tree, barn, bank, windmill, car, neighbourhood, animal,
   aircraft, airport, airfield, ride, stall, fairLight, feeder, park, construction, nightMarket, lightPost, woodland,
   depot: (g, i) => (i === buildJob ? site : i < 6 ? depot : specialDepot)(g, i, parts),
   stop: (g, i) => (i === buildJob ? supplies : i < 6 ? stop : specialStop)(g, i, parts),

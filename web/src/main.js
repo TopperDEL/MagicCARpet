@@ -36,6 +36,7 @@ import { MIN_RUNWAY, MAX_RUNWAY, JET_RUNWAY, runwayFrom } from './runway.js';
 import { playableTown } from './city-store.js';
 import { addGarland, fitsGarland, removeToy } from './garlands.js';
 import { showcase } from './showcase.js';
+import { GETAWAY } from './getaway.js';
 import { Services, access, buildJob } from './services.js';
 import { supplyLocation } from './logistics.js';
 import { usageLabel } from './usage.js';
@@ -811,6 +812,7 @@ function start() {
     if (tool === 'erase') {
       const car = traffic.cars.find((c) => !c.hidden && distance(c, p) < 0.64);
       if (car) {
+        if (car.variant === GETAWAY) return;
         if (routes.fleet.home(car.id)) return notify('Entferne das zugehörige Gebäude, um dieses Fahrzeug zu entfernen.');
         traffic.remove(car.id);
         next.cars = next.cars.filter((c) => c.id !== car.id);

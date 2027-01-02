@@ -100,7 +100,7 @@ test('direct model selection folds the tray and remembers a different toy in eac
     assert.equal(menu.page, 'build');
   }
   menu.choose('car');
-  assert.deepEqual(state.choices, { car: 2, service: 2, house: 6, tree: 5, play: 7 });
+  assert.deepEqual(state.choices, { car: 2, service: 3, house: 6, tree: 5, play: 7 });
   menu.choose('car');
   assert.equal(menu.page, 'build');
 });
@@ -402,7 +402,12 @@ test('service choices explain which vehicles arrive automatically and leisure ke
   const { tap, state, labels, draw } = canvasUI(t);
   tap(categoryX.service, 525);
   assert.ok(labels.includes('Feuerwache') && !labels.includes('Feuerwehr'));
-  tap(870, 190);
+  assert.ok(labels.includes('Bank'));
+  tap(1370, 190);
+  assert.deepEqual(variants.service[state.choices.service], ['bank', 0, 'Bank']);
+  assert.match(labels.join(' '), /Bankräuber/);
+  tap(categoryX.service, 525);
+  tap(770, 190);
   assert.deepEqual(variants.service[state.choices.service], ['depot', 0, 'Feuerwache']);
   assert.match(labels.join(' '), /Feuerwehr rückt von selbst aus/);
   tap(categoryX.service, 525);

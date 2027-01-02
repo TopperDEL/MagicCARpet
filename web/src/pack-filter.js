@@ -1,6 +1,7 @@
 import { packs } from './packs.js';
 import { packGuide } from './pack-guide.js';
 import { depotForCar } from './services.js';
+import { GETAWAY } from './getaway.js';
 
 // Use the tab ids, not labels or the position of a button. Stadtdienst and
 // Musikstraße each own two tabs. Water is part of the base game.
@@ -20,6 +21,7 @@ export function packOf({ type = 'car', variant = 0 }) {
   // (including legacy variants) belong to their station's pack.
   if (type === 'airfield') return 'aviation';
   if (type === 'car') {
+    if (variant === GETAWAY) return 'city-services';
     const depot = depotForCar(variant);
     if (depot != null) return owners.get('depot/' + depot);
   }

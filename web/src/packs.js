@@ -57,6 +57,9 @@ export function wayEnabled(mode, disabledPacks) {
   return Object.hasOwn(wayModes, mode) && (mode !== 'rail' || !disabledPacks?.includes('railway'));
 }
 
+const emergency = stations('city-services', 'Notruf', 0, 3);
+emergency.toys.push(['bank', 0, 'Bank']);
+
 const farm = pack('farm-animals', 'Hoftiere', 'animal', ['Kuh', 'Pferd', 'Schaf', 'Schwein', 'Hund', 'Kaninchen']);
 farm.toys.push(['fence', 0, 'Zaun'], ['feeder', 0, 'Futterstelle']);
 
@@ -80,7 +83,7 @@ export const packs = {
     },
   ],
   service: [
-    stations('city-services', 'Notruf', 0, 3),
+    emergency,
     stations('city-services', 'Alltag', 3, 3),
     stations('ice-cream', 'Eisrunde', 9),
     stations('road-crew', 'Straßenpflege', 6),

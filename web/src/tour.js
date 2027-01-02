@@ -63,6 +63,7 @@ function makeTour(dialog, renderer) {
     town = build();
     music.hidden = !snow || !window.AudioContext;
     routes = new Services();
+    routes.crime.inBounds = p => Math.abs(p.x) < 17.2 && Math.abs(p.z) < 13.7;
     if (snow) routes.elapsed = WINTER_TOUR_START;
     town.evening = evening.getAttribute('aria-pressed') === 'true';
     message.textContent = tour.value === 'alpine' ? 'Verfolge die Gondel vom Tal bis zum Gipfel.' :

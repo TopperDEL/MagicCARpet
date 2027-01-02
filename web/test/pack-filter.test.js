@@ -35,7 +35,7 @@ test('every selectable toy belongs to its tab, with one switch per expansion and
   for (const variant of [3, 4]) assert.equal(packOf({ type: 'rail', variant }), 'railway');
   for (const variant of [0, 1]) assert.equal(packOf({ type: 'water', variant }), 'water');
   for (const [pack, variants] of [
-    ['city-services', [2, 3, 11, 12, 13, 14, 15, 16]],
+    ['city-services', [2, 3, 11, 12, 13, 14, 15, 16, 30]],
     ['road-crew', [17, 18, 19]],
     ['ice-cream', [20, 21, 22]],
     ['construction', [23, 24, 25]],

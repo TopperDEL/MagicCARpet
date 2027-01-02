@@ -26,7 +26,7 @@ const hints = {
 };
 const stationTips = {
   0: 'Die Feuerwehr rückt von selbst aus.',
-  1: 'Der Polizeibus folgt Notrufen.',
+  1: 'Die Streife folgt Notrufen und jagt Diebe auf Sicht.',
   2: 'Der Rettungswagen fährt zu Hilferufen.',
   3: 'Das Müllauto leert die Tonnen.',
   4: 'Das Postauto holt Briefe ab.',
@@ -434,6 +434,7 @@ export function makeToolbar() {
         if (type === 'fence') tip = 'Ziehe einen Zaun oder tippe zwei Pfosten an.';
         if (state.season && tool === 'tree') tip = state.season + ' · ' + tip;
         if (type === 'airfield') tip = state.runwayTip || 'Ziehe eine Landebahn.';
+        if (type === 'bank') tip = 'Stelle die Bank an eine Straße. Manchmal flüchten von hier Bankräuber.';
         if (type === 'depot') {
           tip = (variant === buildJob ? '' : 'Baue am Straßenrand. ') + stationTips[variant];
           if (variant === 6 && !state.disabledPacks?.includes('winter'))

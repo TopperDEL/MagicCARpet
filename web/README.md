@@ -239,6 +239,16 @@ Auch für die anderen Dienste baust du nur die passende Station. Wenn du sie ent
 
 Unter **Zahnrad → Meine Stadt** zählt jede erfüllte Bitte als Tour. Beim Laden entstehen neue Wünsche.
 
+### Auf der Spur der Diebe
+
+Mit dem Paket **Stadtdienst** tauchen gelegentlich Diebe auf. Der erste Besuch kommt nach etwa 20–36 Sekunden Spielzeit. Nach jeder Szene ist 48–82 Sekunden Ruhe. Wenn die Stadt für beide Varianten Platz bietet, wechseln sie sich ab.
+
+- Für einen Einbruch brauchst du ein Wohnhaus als Versteck und ein zweites Haus oder Geschäft als Ziel. Der Dieb schlüpft aus der Haustür und huscht von Versteck zu Versteck. Nach ein paar Sekunden im Zielgebäude macht er sich mit vollem Sack auf den Rückweg bis ins eigene Haus.
+- Stelle unter **Dienste → Notruf** eine **Bank** an die Straße. Ein Räuber läuft mit der Beute aus der Bank zum wartenden Fluchtauto. Auch andere Häuser und Läden mit freiem Zugang zur Straße können als Start dienen. Nach der Flucht steigt er aus und rettet sich durch eine Tür. Ohne erreichbares Gebäude fällt die Fahrt aus.
+- Baue eine **Polizeiwache** am Straßenrand. Bei Sichtkontakt schaltet die Streife das Blaulicht ein. Der Fluchtwagen schlägt Haken und beide Autos überholen langsame Fahrzeuge, auch über die freie Gegenfahrbahn. Die Streife kann auf der Straße wenden und zu Fuß weiterjagen. Festgenommene Diebe steigen in den Polizeibus.
+
+Ohne Wache können die Diebe entkommen. Deiner Stadt geht dabei nichts verloren. Du kannst jederzeit weiterbauen. Die Stadt speichert die Bank und die Wache, laufende Verfolgungen enden beim Laden.
+
 ## Wiesen und Jahreszeiten
 
 Wähle **Natur → Bäume & Wiese → Wiese**. Tippe auf die Spielfläche oder halte den Pinch und ziehe eine Spur. Mehrere Striche ergeben eine zusammenhängende Wiese. Du kannst auch nachträglich unter Straßen, Flüssen, Seen, Gleisen, Bergen und Häusern malen. Mit dem Radierer triffst du zuerst, was darüber liegt. Ziele auf eine freie Stelle der Wiese, um den ganzen Strich zu entfernen. **Zurück** und **Vor** gelten jeweils für einen Strich.

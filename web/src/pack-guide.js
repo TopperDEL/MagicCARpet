@@ -28,8 +28,8 @@ export const packGuide = {
   },
   'city-services': {
     title: 'Stadtdienst',
-    content: 'Sechs Stationen für Notruf und Alltag mit Feuerwehr, Polizeibus, Rettung, Müllauto, Postauto und Linienbus.',
-    how: 'Baue eine Feuerwache an die Straße. Ihre Feuerwehr fährt von selbst zum Brand. Für die Müllabfuhr baust du einen Recyclinghof.',
+    content: 'Sechs Stationen für Notruf und Alltag, dazu eine Bank. Ab und zu schleichen Diebe durch die Stadt.',
+    how: 'Baue ein Wohnhaus und ein zweites Haus oder einen Laden. Stelle Bank und Polizeiwache an die Straße. Bei Sichtkontakt jagt die Streife Diebe zu Fuß oder mit Blaulicht.',
   },
   'ice-cream': {
     title: 'Eisrunde',
